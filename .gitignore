@@ -1,0 +1,9 @@
+.DS_Store
+cookie.txt
+api-key.txt
+*.rbxm
+/build/
+/dist/
+*.xcuserstate
+xcuserdata/
+DerivedData/
