@@ -40,6 +40,7 @@ jobs:
           New-Item -ItemType Directory -Force $settingsDir | Out-Null
           '{"IsLogOpen":true,"LogHeight":220}' | Set-Content (Join-Path $settingsDir 'settings.json')
 
+          $env:LOSPOOF_TRACE_EXCEPTIONS = '1'
           $app = Start-Process -FilePath build/windows/publish/LoSpoof.exe -PassThru
           Start-Sleep -Seconds 20
           if ($app.HasExited) {

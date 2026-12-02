@@ -10,6 +10,10 @@ public partial class App : Application
     {
         InitializeComponent();
         UnhandledException += (_, args) => CrashLog.Write(args.Exception);
+        if (Environment.GetEnvironmentVariable("LOSPOOF_TRACE_EXCEPTIONS") == "1")
+        {
+            AppDomain.CurrentDomain.FirstChanceException += (_, args) => CrashLog.Write(args.Exception);
+        }
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
         {
             if (args.ExceptionObject is Exception error)
