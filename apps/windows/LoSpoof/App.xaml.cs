@@ -9,13 +9,29 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        UnhandledException += (_, args) => CrashLog.Write(args.Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            if (args.ExceptionObject is Exception error)
+            {
+                CrashLog.Write(error);
+            }
+        };
     }
 
     public void BringToFront() => mainWindow?.DispatcherQueue.TryEnqueue(() => mainWindow.BringToFront());
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        mainWindow = new MainWindow();
-        mainWindow.Activate();
+        try
+        {
+            mainWindow = new MainWindow();
+            mainWindow.Activate();
+        }
+        catch (Exception error)
+        {
+            CrashLog.Write(error);
+            throw;
+        }
     }
 }
