@@ -1,5 +1,0 @@
-<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:LoSpoof" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
-  <FontIcon FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE8FA;" />
-  <TextBlock HorizontalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" Text="No accounts" />
-  <Button Margin="0,8,0,0" Content="Add account" Style="{StaticResource AccentButtonStyle}" />
-</StackPanel>
