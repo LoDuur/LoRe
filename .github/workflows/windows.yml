@@ -79,7 +79,8 @@ jobs:
           if ($app.HasExited) {
             Wait-Job $listener -Timeout 15 | Out-Null
             Receive-Job $listener -ErrorAction SilentlyContinue
-            Get-Content $debugLog -ErrorAction SilentlyContinue | Select-String -Pattern 'xaml|error|fail' | Select-Object -First 40
+            Write-Output "Debug output lines: $((Get-Content $debugLog -ErrorAction SilentlyContinue | Measure-Object).Count)"
+            Get-Content $debugLog -ErrorAction SilentlyContinue | Select-Object -First 80
             Get-Content (Join-Path $settingsDir 'crash.log') -ErrorAction SilentlyContinue
             Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error' } -MaxEvents 4 -ErrorAction SilentlyContinue | Format-List Message
             throw "LoSpoof exited with code $($app.ExitCode)"
