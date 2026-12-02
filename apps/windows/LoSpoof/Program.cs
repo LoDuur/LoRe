@@ -19,7 +19,7 @@ public static class Program
             return;
         }
 
-        Application.Start(_ =>
+        Application.Start(startParameters =>
         {
             SynchronizationContext.SetSynchronizationContext(
                 new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
