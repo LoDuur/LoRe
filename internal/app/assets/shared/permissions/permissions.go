@@ -3,11 +3,11 @@ package permissions
 import (
 	"errors"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/context"
-	"github.com/kartFr/Asset-Reuploader/internal/app/request"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/develop"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/groups"
+	"github.com/LoDuur/LoSpoof/internal/app/context"
+	"github.com/LoDuur/LoSpoof/internal/app/request"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/roblox/develop"
+	"github.com/LoDuur/LoSpoof/internal/roblox/groups"
 )
 
 var (

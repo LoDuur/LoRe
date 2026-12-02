@@ -1,8 +1,8 @@
 package context
 
 import (
-	"github.com/kartFr/Asset-Reuploader/internal/app/response"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/app/response"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
 )
 
 type Context struct {

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/kartFr/Asset-Reuploader/internal/color"
+	"github.com/LoDuur/LoSpoof/internal/color"
 )
 
 type logger struct {

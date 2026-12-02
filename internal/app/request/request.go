@@ -3,8 +3,8 @@ package request
 import (
 	"errors"
 
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/games"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/roblox/games"
 )
 
 type RawRequest struct {

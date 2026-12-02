@@ -5,12 +5,12 @@ import (
 	"net"
 	"time"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/context"
-	"github.com/kartFr/Asset-Reuploader/internal/color"
-	"github.com/kartFr/Asset-Reuploader/internal/retry"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/assets"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/develop"
-	"github.com/kartFr/Asset-Reuploader/internal/taskqueue"
+	"github.com/LoDuur/LoSpoof/internal/app/context"
+	"github.com/LoDuur/LoSpoof/internal/color"
+	"github.com/LoDuur/LoSpoof/internal/retry"
+	"github.com/LoDuur/LoSpoof/internal/roblox/assets"
+	"github.com/LoDuur/LoSpoof/internal/roblox/develop"
+	"github.com/LoDuur/LoSpoof/internal/taskqueue"
 )
 
 func NewGranter(ctx *context.Context, body assets.PermissionRequest) func(assetInfo *develop.AssetInfo, newID int64) {

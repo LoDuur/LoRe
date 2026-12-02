@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/config"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/app/config"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
 )
 
 const (
@@ -75,8 +75,11 @@ func newRateLimitError(retryAfterHeader string) *RateLimitError {
 	return &RateLimitError{RetryAfter: d}
 }
 
-func setAPIKeyHeader(req *http.Request) {
-	apiKey := strings.TrimSpace(config.Get("api_key"))
+func setAPIKeyHeader(c *roblox.Client, req *http.Request) {
+	apiKey := strings.TrimSpace(c.APIKey)
+	if apiKey == "" {
+		apiKey = strings.TrimSpace(config.Get("api_key"))
+	}
 	if apiKey != "" {
 		req.Header.Set("x-api-key", apiKey)
 	}
@@ -245,7 +248,7 @@ func pollOperation(c *roblox.Client, operationID string) (*operationResponse, er
 	})
 	req.Header.Set("x-csrf-token", c.GetToken())
 	req.Header.Set("User-Agent", "RobloxStudio/WinInet")
-	setAPIKeyHeader(req)
+	setAPIKeyHeader(c, req)
 
 	resp, err := c.DoRequest(req)
 	if err != nil {
@@ -286,7 +289,7 @@ func executeCreateAsset(
 		Value: c.Cookie,
 	})
 	req.Header.Set("x-csrf-token", c.GetToken())
-	setAPIKeyHeader(req)
+	setAPIKeyHeader(c, req)
 
 	resp, err := c.DoRequest(req)
 	if err != nil {

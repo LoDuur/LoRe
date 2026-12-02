@@ -4,13 +4,13 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/shared/permissions"
-	"github.com/kartFr/Asset-Reuploader/internal/app/config"
-	"github.com/kartFr/Asset-Reuploader/internal/app/context"
-	"github.com/kartFr/Asset-Reuploader/internal/app/request"
-	"github.com/kartFr/Asset-Reuploader/internal/color"
-	"github.com/kartFr/Asset-Reuploader/internal/console"
-	"github.com/kartFr/Asset-Reuploader/internal/files"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/shared/permissions"
+	"github.com/LoDuur/LoSpoof/internal/app/config"
+	"github.com/LoDuur/LoSpoof/internal/app/context"
+	"github.com/LoDuur/LoSpoof/internal/app/request"
+	"github.com/LoDuur/LoSpoof/internal/color"
+	"github.com/LoDuur/LoSpoof/internal/console"
+	"github.com/LoDuur/LoSpoof/internal/files"
 )
 
 var cookieFile = config.Get("cookie_file")

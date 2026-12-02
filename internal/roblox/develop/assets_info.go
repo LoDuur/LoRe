@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
 )
 
 type AssetInfo struct {

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
 )
 
 var UpdatePermissionErrors = struct {

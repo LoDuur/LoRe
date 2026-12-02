@@ -8,7 +8,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
 )
 
 var UploadAudioErrors = struct {

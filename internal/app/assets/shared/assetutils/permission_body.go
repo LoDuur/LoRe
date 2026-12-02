@@ -3,7 +3,7 @@ package assetutils
 import (
 	"strconv"
 
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/assets"
+	"github.com/LoDuur/LoSpoof/internal/roblox/assets"
 )
 
 func NewPermissionBody(subjectType string, subjectIDs []int64) assets.PermissionRequest {

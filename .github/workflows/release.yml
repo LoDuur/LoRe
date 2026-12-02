@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version matches tag
+        run: |
+          plugin_version="$(tr -d '[:space:]' < plugin/Version.txt)"
+          if [[ "v$plugin_version" != "$GITHUB_REF_NAME" ]]; then
+            echo "::error::plugin/Version.txt is $plugin_version but the tag is $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: ok-nick/setup-aftman@v0.4.2
+
+      - name: Test engine
+        run: go test ./...
+
+      - name: Build plugin
+        run: rojo build plugin/default.project.json -o LoSpoof.rbxm
+
+      - name: Build app
+        env:
+          SPARKLE_PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
+        run: |
+          if [[ -z "$SPARKLE_PUBLIC_KEY" ]]; then
+            echo "::error::Set the SPARKLE_PUBLIC_KEY repository variable"
+            exit 1
+          fi
+          ./scripts/build-macos.sh "${GITHUB_REF_NAME#v}"
+
+      - name: Package and sign update
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: ./scripts/package-release.sh "${GITHUB_REF_NAME#v}"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/LoSpoof-macOS.zip dist/appcast.xml LoSpoof.rbxm \
+            --title "LoSpoof ${GITHUB_REF_NAME#v}" \
+            --generate-notes

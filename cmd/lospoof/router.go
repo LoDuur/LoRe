@@ -4,15 +4,16 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
 	"time"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets"
-	"github.com/kartFr/Asset-Reuploader/internal/app/request"
-	"github.com/kartFr/Asset-Reuploader/internal/app/response"
-	"github.com/kartFr/Asset-Reuploader/internal/color"
-	"github.com/kartFr/Asset-Reuploader/internal/files"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/app/assets"
+	"github.com/LoDuur/LoSpoof/internal/app/request"
+	"github.com/LoDuur/LoSpoof/internal/app/response"
+	"github.com/LoDuur/LoSpoof/internal/color"
+	"github.com/LoDuur/LoSpoof/internal/files"
+	"github.com/LoDuur/LoSpoof/internal/updater"
 )
 
 var CompatiblePluginVersion = ""
@@ -22,7 +23,8 @@ func getOutputFileName(reuploadType string) string {
 	return fmt.Sprintf("Output_%s_%s.json", reuploadType, t.Format("2006-01-02_15-04-05"))
 }
 
-func serve(c *roblox.Client) error {
+func serve(accounts *accountRegistry, controlToken string) error {
+	mux := http.NewServeMux()
 	var exportedJSONName string
 	var exportJSON bool
 	var busy bool
@@ -44,7 +46,7 @@ func serve(c *roblox.Client) error {
 		}
 	})
 
-	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		if resp.Len() == 0 && !busy {
 			if !finished {
@@ -69,7 +71,7 @@ func serve(c *roblox.Client) error {
 		}
 	})
 
-	http.HandleFunc("POST /reupload", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /reupload", func(w http.ResponseWriter, r *http.Request) {
 		if busy || !finished {
 			w.WriteHeader(http.StatusServiceUnavailable)
 			return
@@ -87,9 +89,28 @@ func serve(c *roblox.Client) error {
 			return
 		}
 
+		c := accounts.active()
+		if c == nil {
+			w.WriteHeader(http.StatusPreconditionFailed)
+			return
+		}
+
 		if exists := assets.DoesModuleExist(req.AssetType); !exists {
 			w.WriteHeader(http.StatusNotFound)
 			return
+		}
+
+		isAudio := req.AssetType == "Sound"
+		if isAudio {
+			switch err := checkAudioQuota(accounts.audioQuotas.lastKnown(c.UserInfo.ID), len(req.IDs)); err {
+			case nil:
+			case errAudioQuotaUnknown:
+				color.Warn.Println(err)
+			default:
+				color.Error.Println(err)
+				w.WriteHeader(http.StatusTooManyRequests)
+				return
+			}
 		}
 
 		startReupload, err := assets.NewReuploadHandlerWithType(req.AssetType, c, &req, resp)
@@ -116,6 +137,10 @@ func serve(c *roblox.Client) error {
 				return
 			}
 
+			if isAudio {
+				accounts.audioQuotas.refresh(c)
+			}
+
 			duration := time.Since(start)
 			fmt.Printf("Reuploading took %d hours, %d minutes, and %d seconds\n", int(duration.Hours()), int(duration.Minutes())%60, int(duration.Seconds())%60)
 			fmt.Println("Waiting for client to finish changing ids...")
@@ -124,5 +149,24 @@ func serve(c *roblox.Client) error {
 		w.WriteHeader(http.StatusOK)
 	})
 
-	return http.ListenAndServe("127.0.0.1:"+port, nil)
+	registerPluginRoutes(mux, updater.NewChecker())
+
+	if controlToken != "" {
+		registerControlRoutes(mux, controlToken, accounts, func() bool { return busy || !finished })
+	}
+
+	address := "127.0.0.1:" + port
+	if isPortInUse(address) {
+		return fmt.Errorf("port %s is already used by another program. Close it (for example an old Asset Reuploader) and try again", port)
+	}
+	return http.ListenAndServe(address, mux)
+}
+
+func isPortInUse(address string) bool {
+	conn, err := net.DialTimeout("tcp", address, 300*time.Millisecond)
+	if err != nil {
+		return false
+	}
+	conn.Close()
+	return true
 }

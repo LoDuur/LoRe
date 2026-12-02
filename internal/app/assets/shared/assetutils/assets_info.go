@@ -4,12 +4,12 @@ import (
 	"net"
 	"time"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/shared/clientutils"
-	"github.com/kartFr/Asset-Reuploader/internal/app/context"
-	"github.com/kartFr/Asset-Reuploader/internal/app/request"
-	"github.com/kartFr/Asset-Reuploader/internal/retry"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/develop"
-	"github.com/kartFr/Asset-Reuploader/internal/taskqueue"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/shared/clientutils"
+	"github.com/LoDuur/LoSpoof/internal/app/context"
+	"github.com/LoDuur/LoSpoof/internal/app/request"
+	"github.com/LoDuur/LoSpoof/internal/retry"
+	"github.com/LoDuur/LoSpoof/internal/roblox/develop"
+	"github.com/LoDuur/LoSpoof/internal/taskqueue"
 )
 
 const AssetsInfoChunkSize int = 50

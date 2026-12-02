@@ -116,7 +116,7 @@ return function(plugin: Plugin, ui: UiLibrary.Ui, filterOptions: AssetIdFilter.F
 
     local connection, response = Connection.new(plugin:GetSetting("Port"))
     if not connection then
-        ui:Notify("Notification", "Unable to connect to localhost. Did you start the executable?" )
+        ui:Notify("Notification", "Unable to connect to localhost. Is the LoSpoof app running?" )
         busy = false
         return
     end

@@ -4,16 +4,16 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/animation"
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/mesh"
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/shared/clientutils"
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/shared/permissions"
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/sound"
-	"github.com/kartFr/Asset-Reuploader/internal/app/context"
-	"github.com/kartFr/Asset-Reuploader/internal/app/request"
-	"github.com/kartFr/Asset-Reuploader/internal/app/response"
-	"github.com/kartFr/Asset-Reuploader/internal/console"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/animation"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/mesh"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/shared/clientutils"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/shared/permissions"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/sound"
+	"github.com/LoDuur/LoSpoof/internal/app/context"
+	"github.com/LoDuur/LoSpoof/internal/app/request"
+	"github.com/LoDuur/LoSpoof/internal/app/response"
+	"github.com/LoDuur/LoSpoof/internal/console"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
 )
 
 var assetModules = map[string]func(ctx *context.Context, r *request.Request){

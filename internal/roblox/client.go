@@ -16,6 +16,7 @@ var (
 
 type Client struct {
 	Cookie   string
+	APIKey   string
 	UserInfo UserInfo
 
 	httpClient *http.Client

@@ -9,17 +9,17 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/shared/assetutils"
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/shared/clientutils"
-	"github.com/kartFr/Asset-Reuploader/internal/app/assets/shared/uploaderror"
-	"github.com/kartFr/Asset-Reuploader/internal/app/context"
-	"github.com/kartFr/Asset-Reuploader/internal/app/request"
-	"github.com/kartFr/Asset-Reuploader/internal/app/response"
-	"github.com/kartFr/Asset-Reuploader/internal/retry"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/assetdelivery"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/develop"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox/ide"
-	"github.com/kartFr/Asset-Reuploader/internal/taskqueue"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/shared/assetutils"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/shared/clientutils"
+	"github.com/LoDuur/LoSpoof/internal/app/assets/shared/uploaderror"
+	"github.com/LoDuur/LoSpoof/internal/app/context"
+	"github.com/LoDuur/LoSpoof/internal/app/request"
+	"github.com/LoDuur/LoSpoof/internal/app/response"
+	"github.com/LoDuur/LoSpoof/internal/retry"
+	"github.com/LoDuur/LoSpoof/internal/roblox/assetdelivery"
+	"github.com/LoDuur/LoSpoof/internal/roblox/develop"
+	"github.com/LoDuur/LoSpoof/internal/roblox/ide"
+	"github.com/LoDuur/LoSpoof/internal/taskqueue"
 )
 
 const assetTypeID int32 = 4

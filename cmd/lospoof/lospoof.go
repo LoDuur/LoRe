@@ -6,11 +6,11 @@ import (
 	"os"
 	"strings"
 
-	"github.com/kartFr/Asset-Reuploader/internal/app/config"
-	"github.com/kartFr/Asset-Reuploader/internal/color"
-	"github.com/kartFr/Asset-Reuploader/internal/console"
-	"github.com/kartFr/Asset-Reuploader/internal/files"
-	"github.com/kartFr/Asset-Reuploader/internal/roblox"
+	"github.com/LoDuur/LoSpoof/internal/app/config"
+	"github.com/LoDuur/LoSpoof/internal/color"
+	"github.com/LoDuur/LoSpoof/internal/console"
+	"github.com/LoDuur/LoSpoof/internal/files"
+	"github.com/LoDuur/LoSpoof/internal/roblox"
 )
 
 var (
@@ -19,6 +19,11 @@ var (
 )
 
 func main() {
+	if controlToken := strings.TrimSpace(os.Getenv("LOSPOOF_CONTROL_TOKEN")); controlToken != "" {
+		runManaged(controlToken)
+		return
+	}
+
 	console.ClearScreen()
 
 	fmt.Println("Authenticating cookie...")
@@ -54,11 +59,24 @@ func main() {
 	if err := saveCookieFile(c.Cookie); err != nil {
 		color.Error.Println("Failed to save cookie: ", err)
 	}
-	
+
 	ensureAPIKey()
 
+	accounts := newAccountRegistry()
+	accounts.add(c)
+
 	fmt.Println("localhost started on port " + port + ". Waiting to start reuploading.")
-	if err := serve(c); err != nil {
+	if err := serve(accounts, ""); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func runManaged(controlToken string) {
+	if overridePort := strings.TrimSpace(os.Getenv("LOSPOOF_PORT")); overridePort != "" {
+		port = overridePort
+	}
+	fmt.Println("LoSpoof engine " + Version + " started on port " + port + ".")
+	if err := serve(newAccountRegistry(), controlToken); err != nil {
 		log.Fatal(err)
 	}
 }

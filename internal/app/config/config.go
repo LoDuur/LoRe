@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kartFr/Asset-Reuploader/internal/files"
+	"github.com/LoDuur/LoSpoof/internal/files"
 )
 
 var (

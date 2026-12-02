@@ -1,11 +1,11 @@
 {
-    "name": "Asset Reuploader Development",
+    "name": "LoSpoof Development",
     "tree": {
         "$className": "DataModel",
         "PluginDebugService": {
-            "user_AssetReuploader.rbxmx": {
+            "user_LoSpoof.rbxmx": {
                 "$className": "Plugin",
-                "AssetReuploader": {
+                "LoSpoof": {
                     "$path": "plugin"
                 }
             }

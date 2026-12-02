@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/kartFr/Asset-Reuploader/internal/retry"
+	"github.com/LoDuur/LoSpoof/internal/retry"
 )
 
 var AuthenticateErrors = struct {
@@ -16,7 +16,7 @@ var AuthenticateErrors = struct {
 
 type UserInfo struct {
 	ID          int64  `json:"id"`
-	Username    string `json:"username"`
+	Username    string `json:"name"`
 	DisplayName string `json:"displayName"`
 }
 

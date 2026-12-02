@@ -1,5 +1,6 @@
 --!strict
 local UiLibrary = require("../../UiLibrary")
+local PluginUpdate = require("../PluginUpdate")
 
 return function(ui: UiLibrary.Ui, plugin: Plugin)
     local tab = ui:CreateTab("Settings")
@@ -20,4 +21,19 @@ return function(ui: UiLibrary.Ui, plugin: Plugin)
     split:CreateToggle("Export json when done", function(state)
         plugin:SetSetting("ExportJSON", state)
     end, plugin:GetSetting("ExportJSON"))
+
+    local isUpdating = false
+    tab:CreateButton("Update plugin", function()
+        if isUpdating then return end
+        isUpdating = true
+
+        local success, result = PluginUpdate.install(plugin:GetSetting("Port"))
+        if success then
+            ui:Notify("Notification", `Installed LoSpoof plugin {result}. Restart Studio if it doesn't reload.`)
+        else
+            ui:Notify("Notification", "Update failed. Is the LoSpoof app running?")
+            warn(result)
+        end
+        isUpdating = false
+    end)
 end
