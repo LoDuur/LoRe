@@ -36,6 +36,7 @@ jobs:
       - name: Smoke test
         shell: pwsh
         run: |
+          Get-ChildItem build/windows/publish -Filter *.pri | ForEach-Object { "PRI $($_.Name) $($_.Length)" }
           $settingsDir = Join-Path $env:APPDATA 'LoSpoof'
           New-Item -ItemType Directory -Force $settingsDir | Out-Null
           '{"IsLogOpen":true,"LogHeight":220}' | Set-Content (Join-Path $settingsDir 'settings.json')
