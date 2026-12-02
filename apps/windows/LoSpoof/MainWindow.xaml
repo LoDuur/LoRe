@@ -1,0 +1,135 @@
+<Window
+    x:Class="LoSpoof.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:LoSpoof"
+    Title="LoSpoof">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <CommandBar
+            HorizontalAlignment="Left"
+            Background="Transparent"
+            DefaultLabelPosition="Right"
+            IsOpen="False">
+            <AppBarButton
+                x:Name="AddAccountButton"
+                Click="OnAddAccountClick"
+                Icon="Add"
+                Label="Add account"
+                ToolTipService.ToolTip="Add a Roblox account" />
+            <AppBarButton
+                x:Name="InstallPluginButton"
+                Click="OnInstallPluginClick"
+                Label="Install plugin"
+                ToolTipService.ToolTip="Install the LoSpoof plugin into Roblox Studio">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xEA86;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarSeparator />
+            <AppBarToggleButton
+                x:Name="LogToggle"
+                Click="OnLogToggleClick"
+                Label="Log"
+                ToolTipService.ToolTip="Show or hide the log (Ctrl+J)">
+                <AppBarToggleButton.Icon>
+                    <FontIcon Glyph="&#xE8A5;" />
+                </AppBarToggleButton.Icon>
+                <AppBarToggleButton.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="J" Modifiers="Control" />
+                </AppBarToggleButton.KeyboardAccelerators>
+            </AppBarToggleButton>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton
+                    x:Name="CheckUpdatesButton"
+                    Click="OnCheckUpdatesClick"
+                    Label="Check for updates">
+                    <AppBarButton.Icon>
+                        <FontIcon Glyph="&#xE895;" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+
+        <InfoBar
+            x:Name="UpdateInfoBar"
+            Grid.Row="1"
+            Margin="12,0,12,8"
+            IsClosable="True"
+            Severity="Informational"
+            Title="Update ready">
+            <InfoBar.ActionButton>
+                <Button
+                    x:Name="RestartToUpdateButton"
+                    Click="OnRestartToUpdateClick"
+                    Content="Restart to update" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <Grid Grid.Row="2">
+            <ListView
+                x:Name="AccountList"
+                Padding="4,0"
+                AutomationProperties.Name="Roblox accounts"
+                SelectionChanged="OnAccountSelectionChanged"
+                SelectionMode="Single">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="local:AccountItem">
+                        <local:AccountRow Account="{x:Bind}" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <StackPanel
+                x:Name="EmptyState"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="8"
+                Visibility="Collapsed">
+                <FontIcon
+                    FontSize="32"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Glyph="&#xE8FA;" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    Text="No accounts" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="Add a Roblox account to start reuploading from Studio." />
+                <Button
+                    x:Name="EmptyAddAccountButton"
+                    Margin="0,8,0,0"
+                    HorizontalAlignment="Center"
+                    Click="OnAddAccountClick"
+                    Content="Add account"
+                    Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+
+            <InfoBar
+                x:Name="RemovalInfoBar"
+                Margin="12"
+                VerticalAlignment="Bottom"
+                IsClosable="False"
+                Message="Account removed."
+                Severity="Informational">
+                <InfoBar.ActionButton>
+                    <Button Click="OnUndoRemovalClick" Content="Undo" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+        </Grid>
+
+        <local:LogPanel x:Name="LogDrawer" Grid.Row="3" />
+    </Grid>
+</Window>

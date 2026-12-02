@@ -1,0 +1,45 @@
+<ContentDialog
+    x:Class="LoSpoof.AddAccountDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Add account"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="False"
+    PrimaryButtonClick="OnPrimaryButtonClick"
+    PrimaryButtonText="Add account">
+    <StackPanel Width="560" Spacing="12">
+        <RadioButtons
+            x:Name="MethodPicker"
+            MaxColumns="2"
+            SelectedIndex="0"
+            SelectionChanged="OnMethodChanged">
+            <x:String>Sign in</x:String>
+            <x:String>Cookie</x:String>
+        </RadioButtons>
+
+        <Grid x:Name="SignInPanel">
+            <WebView2 x:Name="LoginWebView" Height="420" />
+            <InfoBar
+                x:Name="SignedInInfoBar"
+                IsClosable="False"
+                Message="Signed in. Add an Open Cloud API key if you upload meshes or animations."
+                Severity="Success" />
+        </Grid>
+
+        <PasswordBox
+            x:Name="CookieBox"
+            Header=".ROBLOSECURITY cookie"
+            PasswordChanged="OnCredentialChanged"
+            Visibility="Collapsed" />
+
+        <PasswordBox
+            x:Name="ApiKeyBox"
+            Header="Open Cloud API key (optional)" />
+
+        <InfoBar
+            x:Name="ErrorInfoBar"
+            IsClosable="False"
+            Severity="Error" />
+    </StackPanel>
+</ContentDialog>
