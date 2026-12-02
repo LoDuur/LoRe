@@ -1,8 +1,10 @@
 using System.Collections.ObjectModel;
 using System.Runtime.InteropServices;
 using LoSpoof.Core;
+using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Windows.Graphics;
 
 namespace LoSpoof;
@@ -52,6 +54,10 @@ public sealed partial class MainWindow : Window
     private void ConfigureWindow()
     {
         AppWindow.SetIcon(AppPaths.IconFile);
+        if (MicaController.IsSupported())
+        {
+            SystemBackdrop = new MicaBackdrop();
+        }
         var scale = GetDpiForWindow(WinRT.Interop.WindowNative.GetWindowHandle(this)) / 96.0;
         AppWindow.Resize(new SizeInt32((int)(DefaultWidth * scale), (int)(DefaultHeight * scale)));
     }

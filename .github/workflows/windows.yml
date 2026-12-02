@@ -74,6 +74,7 @@ jobs:
           Start-Sleep -Seconds 5
 
           $env:LOSPOOF_TRACE_EXCEPTIONS = '1'
+          $env:LOSPOOF_XAML_PROBE = (Resolve-Path apps/windows/probes).Path
           $app = Start-Process -FilePath build/windows/publish/LoSpoof.exe -PassThru
           Start-Sleep -Seconds 20
           if ($app.HasExited) {
@@ -81,7 +82,7 @@ jobs:
             Receive-Job $listener -ErrorAction SilentlyContinue
             Write-Output "Debug output lines: $((Get-Content $debugLog -ErrorAction SilentlyContinue | Measure-Object).Count)"
             Get-Content $debugLog -ErrorAction SilentlyContinue | Select-Object -First 80
-            Get-Content (Join-Path $settingsDir 'crash.log') -ErrorAction SilentlyContinue
+            Get-Content (Join-Path $settingsDir 'crash.log') -ErrorAction SilentlyContinue | Select-String -Pattern '^PROBE|XamlParseException|Exception:' 
             Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error' } -MaxEvents 4 -ErrorAction SilentlyContinue | Format-List Message
             throw "LoSpoof exited with code $($app.ExitCode)"
           }
